@@ -1,0 +1,28 @@
+# Prime Video Ad Domains - Safe Blocklist for Pi-hole
+# Created: 2025-11-30
+# These domains are safe to block without breaking Prime Video
+
+# Amazon Advertising System - Safe to block
+s.amazon-adsystem.com
+c.amazon-adsystem.com
+d.amazon-adsystem.com
+
+# Amazon Advertising Development - Safe to block
+advertising.amazon.dev
+actionable-video-ads.advertising.amazon.dev
+track.pixel.prod-eu.turntable.sonic.advertising.amazon.dev
+track.prod-eu.turntable.sonic.advertising.amazon.dev
+track.pixel.prod-na.turntable.sonic.advertising.amazon.dev
+track.prod-na.turntable.sonic.advertising.amazon.dev
+
+# Amazon Aviary (Sponsored Content) - Safe to block
+aviary.amazon.com
+aviary.amazon.de
+
+# Amazon Media Ads - Safe to block
+mads-eu.amazon.com
+mads-na.amazon.com
+
+# Wildcard patterns (if Pi-hole supports them)
+*.advertising.amazon.dev
+*.aviary.amazon.com

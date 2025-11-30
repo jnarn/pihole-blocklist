@@ -1,0 +1,45 @@
+version: "3.7"
+
+services:
+  pihole:
+    container_name: pihole
+    image: pihole/pihole:latest
+    hostname: pihole
+    restart: unless-stopped
+    
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "80:80/tcp"
+      # Optional: Use alternative port if 80 is taken
+      # - "8080:80/tcp"
+    
+    environment:
+      TZ: 'Asia/Kolkata'
+      FTLCONF_LOCAL_IPV4: '192.168.1.100'         # Your Pi-hole server IP - CHANGE THIS!
+      PIHOLE_DNS_: '1.1.1.1;1.0.0.1'              # Cloudflare DNS (or use 8.8.8.8;8.8.4.4 for Google)
+      DNSMASQ_LISTENING: 'all'                    # Listen on all interfaces
+      WEBTHEME: 'default-auto'                    # Auto light/dark theme
+      REV_SERVER: 'false'                         # Set to 'true' if you want conditional forwarding
+      # REV_SERVER_DOMAIN: 'local'                # Uncomment if REV_SERVER is true
+      # REV_SERVER_TARGET: '192.168.1.1'          # Your router IP
+      # REV_SERVER_CIDR: '192.168.1.0/24'         # Your network CIDR
+    
+    volumes:
+      - './etc-pihole:/etc/pihole'
+      - './etc-dnsmasq.d:/etc/dnsmasq.d'
+    
+    cap_add:
+      - NET_ADMIN
+    
+    dns:
+      - 127.0.0.1
+      - 1.1.1.1
+    
+    networks:
+      - pihole_network
+
+networks:
+  pihole_network:
+    driver: bridge
+
